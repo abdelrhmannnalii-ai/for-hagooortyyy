@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Hagooortyyy</title>
+<meta name="claude:search" content="An animated gift page showing a rotating 3D bouquet of lilies and roses blooming beside a blue butterfly, with a personal 3D message underneath. Tap to watch it bloom again.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#0d0718;--pink:#ffd1e3;--deep:#c2457a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center;-webkit-tap-highlight-color:transparent}
+canvas{flex:1;width:100%;min-height:0;display:block}
+.msg{perspective:600px;padding:0 8px 4vh}
+.in{animation:sway 6s ease-in-out infinite;color:var(--pink)}
+p,h1{margin:0;font-weight:400;text-shadow:0 1px 0 #f49ac1,0 2px 0 #e27aa8,0 3px 0 var(--deep),0 4px 0 #9c2f60,0 5px 0 #761f48,0 10px 18px #000,0 0 28px #ff5fa288}
+p{font:700 clamp(24px,7vw,42px) 'Dancing Script',cursive}
+h1{font:400 clamp(38px,12.5vw,96px)/1.5 Pacifico,cursive}
+@keyframes sway{0%,100%{transform:rotateY(-14deg) rotateX(6deg)}50%{transform:rotateY(14deg) rotateX(6deg)}}
+p span{display:inline-block;opacity:0}
+h1{opacity:0}
+.show p span{animation:pop .6s cubic-bezier(.2,1.8,.4,1) calc(var(--i)*.07s) both}
+.show h1{animation:write 1.8s ease-out 1.4s both,beat 1.6s ease-in-out 3.3s infinite}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.2)}to{opacity:1;transform:none}}
+@keyframes write{0%{opacity:1;clip-path:inset(-30% 110% -30% -10%)}100%{opacity:1;clip-path:inset(-30% -10% -30% -10%)}}
+@keyframes beat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.in{animation:none}}
+
+p{font:600 clamp(24px,7vw,40px) 'Baloo Bhaijaan 2',sans-serif;color:#fff}
+h1{opacity:1;font:800 clamp(40px,13vw,96px)/1.4 'Baloo Bhaijaan 2',sans-serif;white-space:nowrap}
+.show h1{animation:none}
+h1 span{display:inline-block;opacity:0;color:#ffe0ee}
+.show h1 span{animation:pop .7s cubic-bezier(.2,1.8,.4,1) calc(1.3s + var(--i)*.1s) both,wave 1.8s ease-in-out calc(3.2s + var(--i)*.12s) infinite}
+@keyframes wave{0%,60%,100%{translate:0 0;color:#ffe0ee}30%{translate:0 -12px;color:#fff3a6}}
+#hi{position:fixed;inset:0;z-index:5;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:linear-gradient(160deg,#ffd6e8,#e8d5ff 55%,#cdefff);font-family:'Baloo Bhaijaan 2',sans-serif;color:#8a1f5c;transition:opacity .8s,transform .8s}
+#hi.gone{opacity:0;transform:scale(1.25);pointer-events:none;visibility:hidden;transition:opacity .8s,transform .8s,visibility 0s .8s}
+.face{font-size:90px;animation:hop 1.4s ease-in-out infinite}
+#hi h2{margin:0;font-size:clamp(36px,11vw,68px);text-shadow:0 3px 0 #fff;animation:wig 2.2s ease-in-out infinite}
+#go{position:relative;font:800 30px 'Baloo Bhaijaan 2',sans-serif;color:#fff;background:#ff4f93;border:0;border-radius:99px;padding:8px 44px;box-shadow:0 7px 0 #b92662;cursor:pointer;animation:beat 1.2s ease-in-out infinite}
+#go:active{box-shadow:0 2px 0 #b92662}
+#go:focus-visible{outline:4px solid #8a1f5c;outline-offset:4px}
+#hi i{position:absolute;bottom:-60px;font-style:normal;animation:up linear infinite}
+@keyframes hop{50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes wig{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+#love{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:24px;background:#2a0d3055;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s;cursor:pointer}
+#love.on{opacity:1;visibility:visible;transition:opacity 1.2s}
+#love p{max-width:11em;font:800 clamp(34px,10vw,72px)/1.6 'Baloo Bhaijaan 2',sans-serif;color:#fff;text-shadow:0 3px 0 #c2457a,0 0 24px #ff5fa2}
+#love span{display:inline-block;opacity:0}
+#love.on span{animation:pop .8s cubic-bezier(.2,1.8,.4,1) calc(.6s + var(--i)*.28s) both}
+.msg{padding-bottom:64px}
+#next{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;font:800 16px 'Baloo Bhaijaan 2',sans-serif;color:#fff;background:#ff4f93;border:0;border-radius:99px;padding:6px 18px;box-shadow:0 4px 0 #b92662;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#next.on{opacity:1;visibility:visible}
+.sheet{position:fixed;inset:0;z-index:6;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:linear-gradient(160deg,#ffd6e8,#e8d5ff 55%,#cdefff);font-family:'Baloo Bhaijaan 2',sans-serif;color:#8a1f5c;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.sheet.on{opacity:1;visibility:visible}
+.sheet h3{margin:0;font-size:clamp(32px,9vw,60px);line-height:1.6;max-width:12em}
+.sheet.on h3{animation:pop .9s cubic-bezier(.2,1.8,.4,1) both,beat 1.8s ease-in-out 1s infinite}
+#yes,#no{font:800 28px 'Baloo Bhaijaan 2',sans-serif;border:0;border-radius:99px;padding:6px 46px;cursor:pointer;color:#fff;background:#ff4f93;box-shadow:0 6px 0 #b92662}
+#no{background:#8b7fa8;box-shadow:0 6px 0 #5d5478;touch-action:none;transition:left .25s,top .25s}
+#say{min-height:2em;font-size:22px;quotes:none}
+#yay i{position:absolute;bottom:-60px;font-style:normal;font-size:30px;animation:up linear infinite}
+</style>
+</head>
+<body>
+<div id="hi" lang="ar" dir="rtl"><div class="face">🥰</div><h2>جاهزة يا توتة؟</h2><button id="go">يلا بينا 💖</button></div>
+<div id="love" lang="ar" dir="rtl"><p><span style="--i:0">بحبك</span> <span style="--i:1">يهجورتييي</span> <span style="--i:2">ي</span> <span style="--i:3">اغلى</span> <span style="--i:4">الغاليين</span> <span style="--i:5">يا</span> <span style="--i:6">اعز</span> <span style="--i:7">واحن</span> <span style="--i:8">ماليا</span> <span style="--i:9">فالدنيا</span> <span style="--i:10">دي💗💗</span></p></div>
+<div id="ask" class="sheet" lang="ar" dir="rtl"><h3>مستعدة نكمل باقي رحلة حياتنا سوا؟ 🫦</h3><button id="yes">اه 💗</button><button id="no">لا 🙄</button><q id="say" aria-live="polite"></q></div>
+<div id="yay" class="sheet" lang="ar" dir="rtl"><div class="face">🥳💍🥰</div><h3>كنت عارف انك بتحبيني يلوزه اصلا 😂💗 بحبك اووي اووييي</h3></div>
+<button id="next">next ›</button>
+<canvas id="c" aria-label="A rotating bouquet of lilies and roses with a blue butterfly"></canvas>
+<div class="msg"><div class="in"><p><span style="--i:0">f</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">&nbsp;</span><span style="--i:4">m</span><span style="--i:5">y</span><span style="--i:6">&nbsp;</span><span style="--i:7">l</span><span style="--i:8">i</span><span style="--i:9">t</span><span style="--i:10">t</span><span style="--i:11">l</span><span style="--i:12">e</span><span style="--i:13">&nbsp;</span><span style="--i:14">g</span><span style="--i:15">i</span><span style="--i:16">r</span><span style="--i:17">l</span></p><h1 aria-label="Hagooortyyy"><span style="--i:0">H</span><span style="--i:1">a</span><span style="--i:2">g</span><span style="--i:3">o</span><span style="--i:4">o</span><span style="--i:5">o</span><span style="--i:6">r</span><span style="--i:7">t</span><span style="--i:8">y</span><span style="--i:9">y</span><span style="--i:10">y</span></h1></div></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),TAU=Math.PI*2,polys=[];
+let W,H,t0=performance.now();
+function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(a=>a/l)};
+function frame(o,n){n=norm(n);let u=norm([n[2]+.001,0,-n[0]]);const v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
+return(a,b,h)=>[0,1,2].map(i=>o[i]+u[i]*a+v[i]*b+n[i]*h)}
+// petal: a = angle, len, wid, curve h(t), colors base->tip
+function petal(f,a,len,wid,h,c1,c2,o,delay,pointy){const L=[],Rr=[],mid=[];
+for(let i=0;i<=9;i++){const t=i/9,w=pointy?Math.sin(Math.PI*Math.pow(t,.8))*wid+(i<9?.008:0):wid*Math.sqrt(Math.max(0,1-Math.pow(2*t-1.05,2)*.85))*(.35+.65*Math.min(1,t*2.5)),d=t*len,ca=Math.cos(a),sa=Math.sin(a),cup=pointy?.07:.11;
+for(const[s,arr]of[[1,L],[-1,Rr]])arr.push(f(ca*d-sa*w*s,sa*d+ca*w*s,h(t)+cup*(w/wid)));
+mid.push(f(ca*d,sa*d,h(t)))}
+polys.push({p:L.concat(Rr.reverse()),base:mid[0],tip:mid[9],c1,c2,line:'#ffffff55',mid:pointy?mid.slice(0,8):null,o,delay})}
+function lily(o,n,r,delay){const f=frame(o,n);
+for(let k=0;k<6;k++)petal(f,k*TAU/6+(k%2)*.08,r*(k%2?1:.92),r*(k%2?.29:.23),t=>r*(.8*t-.6*t*t)+(k%2)*.02,'#d81b6a','#ffe3ef',o,delay,true);
+for(let k=0;k<6;k++){const a=k*TAU/6+.5,p=[0,.5,1].map(t=>f(Math.cos(a)*r*.3*t*t,Math.sin(a)*r*.3*t*t,r*.75*t));polys.push({p,open:'#d9f08a',dot:'#ffb627',o,delay})}}
+function rose(o,n,r,delay){const f=frame(o,n);
+[[6,1,.2,'#8e0f3f','#ff6f9c'],[5,.74,.45,'#a3134b','#ff86ad'],[4,.5,.62,'#b51a55','#ff9dbd'],[3,.28,.68,'#7d0c37','#ff7aa5']].forEach(([m,s,up,c1,c2],j)=>{for(let k=0;k<m;k++)petal(f,k*TAU/m+j*.7,r*s,r*s*.68,t=>r*(up*t*t*1.2+j*.07),c1,c2,o,delay,false)})}
+// wrapping paper
+const N=18,ring=(i,y,r)=>[Math.cos(i*TAU/N)*r,y,Math.sin(i*TAU/N)*r];
+for(let i=0;i<N;i++){const top=i%2?.5:.28,nx=(i+1)%2?.5:.28,a=ring(i,top,.86),b=ring(i+1,nx,.86),d=ring(i+1,-.72,.24),e=ring(i,-.72,.24);
+polys.push({p:[a,b,d,e],base:e,tip:a,c1:'#7e2d63',c2:i%2?'#f3a6c8':'#e58bb5',line:'#ffd9ea88',o:[0,-.7,0],delay:0});
+polys.push({p:[e,d,ring(i+1,-1.3,.34),ring(i,-1.3,.34)],base:e,tip:ring(i,-1.3,.34),c1:'#8d3670',c2:'#d977a8',line:'#ffd9ea44',o:[0,-.7,0],delay:0});
+polys.push({p:[ring(i,-.66,.29),ring(i+1,-.66,.29),ring(i+1,-.79,.29),ring(i,-.79,.29)],base:ring(i,-.79,.3),tip:ring(i,-.66,.3),c1:'#c2185b',c2:'#ff5c9d',o:[0,-.7,0],delay:.3})}
+for(let k=0;k<9;k++){const a=k*TAU/9+.3,o=[Math.cos(a)*.45,.3,Math.sin(a)*.45],f=frame(o,[Math.cos(a)*.4,1,Math.sin(a)*.4]);petal(f,a,.55,.16,t=>.1*t-.25*t*t,'#14503a','#57b77f',o,.5,true)}
+[[lily,[0,.82,.55],[0,.45,1],.64],[lily,[-.62,.8,-.05],[-.8,.6,.3],.56],[lily,[.62,.86,-.15],[.8,.6,-.2],.56],[lily,[0,1,-.55],[0,.6,-1],.54],
+[rose,[.45,.48,.52],[.5,.6,.8],.33],[rose,[-.45,.46,.5],[-.5,.6,.8],.33],[rose,[0,1.28,0],[.1,1,.3],.33],[rose,[.68,.45,-.2],[1,.6,-.1],.3],[rose,[-.68,.45,-.25],[-1,.6,-.3],.3],[rose,[0,.55,-.68],[0,.5,-1],.3]]
+.forEach(([fn,o,n,r],i)=>fn(o,n,r,.7+i*.45));
+[[0,.82,.55],[-.62,.8,-.05],[.62,.86,-.15],[0,1,-.55],[.45,.48,.52],[-.45,.46,.5],[0,1.28,0],[.68,.45,-.2],[-.68,.45,-.25],[0,.55,-.68]].forEach((e,i)=>{
+const a=i*TAU/10,foot=[Math.cos(a)*.3,-1.7-(i%3)*.06,Math.sin(a)*.3],knot=[Math.cos(a)*.1,-.72,Math.sin(a)*.1];
+polys.push({p:[foot,[foot[0]*.55,-1.2,foot[2]*.55],knot],open:i%2?'#3f9d5f':'#2c7a4a',w:.04,o:foot,delay:0});
+polys.push({p:[knot,[e[0]*.45,(e[1]-.72)/2,e[2]*.45],e],open:i%2?'#3f9d5f':'#2c7a4a',w:.035,o:knot,delay:.2})});
+const tmp=document.createElement('canvas'),msg=document.querySelector('.msg'),ease=v=>v<0?0:v>1?1:v*v*(3-2*v),dust=[];
+const stars=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*TAU]);
+function draw(now){const T=(now-t0)/1000,loop=Math.max(0,T-7)%18,close=ease((loop-6)/3)*(1-ease((loop-12)/3));
+const bg=x.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(W,H)*.7);bg.addColorStop(0,'#3a1747');bg.addColorStop(1,'#0d0718');x.fillStyle=bg;x.fillRect(0,0,W,H);
+x.fillStyle='#fff';for(const[a,b,p]of stars){x.globalAlpha=.3+.3*Math.sin(T*2+p);x.fillRect(a*W,b*H,1.5,1.5)}x.globalAlpha=1;
+const spin=T<7?T*.55:3.85+loop*TAU/18,ang=spin+(TAU*Math.round(spin/TAU)-spin)*close,ca=Math.cos(ang),sa=Math.sin(ang),S=Math.min(W*.44,H*.28)*(1+1.3*close),cy=-.1+.93*close;
+const pr=q=>{const X=q[0]*ca+q[2]*sa,Z=q[2]*ca-q[0]*sa,k=4.5/(4.5-Z);return[W/2+X*S*k,H/2-(q[1]-cy)*S*k,Z]};
+const list=[];
+for(const g of polys){const s=1;const p=g.p.map(q=>pr(q.map((v,i)=>g.o[i]+(v-g.o[i])*s)));list.push([p.reduce((a,v)=>a+v[2],0)/p.length,g,p,s])}
+list.sort((a,b)=>a[0]-b[0]);
+x.lineJoin=x.lineCap='round';
+for(const[z,g,p,s]of list){x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));
+if(g.open){x.strokeStyle=g.open;x.lineWidth=S*(g.w||.012);x.stroke();if(!g.dot)continue;const e=p[p.length-1];x.fillStyle=g.dot;x.beginPath();x.arc(e[0],e[1],S*.022,0,TAU);x.fill();continue}
+x.closePath();const a=pr(g.base.map((v,i)=>g.o[i]+(v-g.o[i])*s)),b=pr(g.tip.map((v,i)=>g.o[i]+(v-g.o[i])*s)),gr=x.createLinearGradient(a[0],a[1],b[0],b[1]);gr.addColorStop(0,g.c1);gr.addColorStop(1,g.c2);x.fillStyle=gr;x.fill();
+if(g.line){x.strokeStyle=g.line;x.lineWidth=1;x.stroke()}
+if(g.mid){x.beginPath();g.mid.forEach((q,i)=>{const v=pr(q.map((w,j)=>g.o[j]+(w-g.o[j])*s));i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1])});x.strokeStyle='#ffffff77';x.stroke()}}
+if(T<8.5){const B=1+7*(1-ease((T-6.8)/1.5)),sw=Math.max(1,Math.round(W/B)),sh=Math.max(1,Math.round(H/B));
+tmp.width=sw;tmp.height=sh;tmp.getContext('2d').drawImage(c,0,0,sw,sh);x.imageSmoothingEnabled=false;x.drawImage(tmp,0,0,W,H);x.imageSmoothingEnabled=true;
+const hide=new Path2D(),glow=new Path2D(),C=8;
+for(let j=0;j*C<H;j++)for(let i=0;i*C<W;i++){const n=Math.abs(Math.sin(i*12.9898+j*78.233)*43758.5453)%1,at=(1-j*C/H)*5+n*1.5;
+if(T<at)hide.rect(i*C,j*C,C,C);else if(T<at+.25)glow.rect(i*C,j*C,C-1,C-1)}
+x.fillStyle=bg;x.fill(hide);x.globalAlpha=.3;x.fillStyle='#ff9dc8';x.fill(glow);x.globalAlpha=1}
+msg.classList.toggle('show',T>8);
+const lv=document.getElementById('love'),nx=document.getElementById('next');nx.classList.toggle('on',T>8);nx.onclick=()=>lv.classList.add('on');lv.onclick=()=>{lv.classList.remove('on');document.getElementById('ask').classList.add('on')};
+const an=T*1.6,[bx,by]=pr([Math.cos(an)*1.05,T<7?-.8+T*.34:1.6+.12*Math.sin(T*1.3),Math.sin(an)*1.05]),w=S*.17*(1-.4*close),flap=.25+.75*Math.abs(Math.sin(T*9));
+x.save();x.translate(bx,by);x.shadowColor='#2ea8ff';x.shadowBlur=20;const bl=x.createRadialGradient(0,0,0,0,0,w);bl.addColorStop(0,'#bfefff');bl.addColorStop(.4,'#2f8fff');bl.addColorStop(1,'#123c9c');x.fillStyle=bl;
+for(const k of[-1,1]){x.save();x.scale(k*flap,1);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(w*.3,-w,w*1.2,-w*.8,w*.8,-w*.1);x.lineTo(0,0);x.bezierCurveTo(w,0,w*.8,w*.8,w*.35,w*.55);x.closePath();x.fill();x.restore()}
+x.restore();
+dust.push({x:bx,y:by,v:.3+Math.random(),d:Math.random()-.5,l:1});x.fillStyle='#8fd8ff';
+for(let i=dust.length-1;i>=0;i--){const d=dust[i];d.x+=d.d*.6;d.y+=d.v;d.l-=.018;if(d.l<0){dust.splice(i,1);continue}x.globalAlpha=d.l;x.fillRect(d.x,d.y,2,2)}x.globalAlpha=1;
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+c.onclick=()=>{t0=performance.now();dust.length=0};
+const hi=document.getElementById('hi'),$=id=>document.getElementById(id);
+let ac,tries=0,last=0;
+function tone(notes,type){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();notes.forEach(([f,at,d,to])=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.09,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)})}
+const jokes=['نعم يا أختي؟! 😒','إنتي بتهزري صح؟ 😂','يا نهار أبيض! لا إيه بس','طب والنكد ده ليه طيب؟','الزرار ده بايظ، دوسي التاني 👀','هو دخول الحمام زي خروجه؟ 😏','مفيش لا، دي للزينة بس','طب هجيبلك شوكولاتة.. ها؟ 🍫','خلاص هقول لأمك 😤'];
+function run(e){e.preventDefault();if(Date.now()-last<400)return;last=Date.now();const n=$('no'),t=jokes[tries++%jokes.length];n.style.position='fixed';n.style.left=Math.random()*(innerWidth-n.offsetWidth-20)+10+'px';n.style.top=Math.random()*(innerHeight-n.offsetHeight-80)+40+'px';$('say').textContent=t;
+tries%2?tone([[300,0,.25,900],[900,.22,.2,200]],'square'):tone([[311,0,.3],[294,.32,.3],[277,.64,.3],[262,.96,.8,200]],'sawtooth');
+if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\u0600-\u06FF\s!؟،.]/g,''));u.lang='ar-EG';u.pitch=1.6;u.rate=1.1;u.volume=.6;speechSynthesis.speak(u)}}
+['pointerdown','pointerenter','click'].forEach(v=>$('no').addEventListener(v,run));
+$('yes').onclick=()=>{$('ask').classList.remove('on');const y=$('yay');y.classList.add('on');if(window.speechSynthesis)speechSynthesis.cancel();tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.7]],'triangle');
+if(!y.querySelector('i'))for(let i=0;i<36;i++){const e=document.createElement('i');e.textContent=['💖','🎉','💍','🌸','✨','😘'][i%6];e.style.cssText=`left:${Math.random()*92}%;animation-duration:${3+Math.random()*4}s;animation-delay:-${Math.random()*7}s`;y.appendChild(e)}};
+$('yay').onclick=()=>{$('yay').classList.remove('on');t0=performance.now();dust.length=0};
+for(let i=0;i<26;i++){const e=document.createElement('i');e.textContent=['🎈','💖','🌸','✨','🦋','🍭'][i%6];e.style.cssText=`left:${Math.random()*95}%;font-size:${18+Math.random()*26}px;animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*11}s`;hi.appendChild(e)}
+let bar=0,next=0,song;
+function music(){if(song)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+const chords=[[262,330,392],[196,247,294],[220,262,330],[175,220,262]],tune=[[659,784,880,784],[587,698,784,587],[523,659,880,659],[523,587,698,659]];
+const note=(f,s,d,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)};
+next=ac.currentTime+.1;
+const play=()=>{while(next<ac.currentTime+1){const k=bar++%4,c=chords[k];for(let i=0;i<8;i++)note(c[[0,1,2,1][i%4]],next+i*.35,.7,.03);tune[k].forEach((f,i)=>note(f,next+i*.7,1.1,.045));next+=2.8}};
+play();song=setInterval(play,300)}
+document.getElementById('go').onclick=()=>{music();hi.classList.add('gone');t0=performance.now();dust.length=0};
+</script>
+</body>
+</html>
