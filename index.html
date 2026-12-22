@@ -141,9 +141,9 @@ function tone(notes,type){ac=ac||new(window.AudioContext||window.webkitAudioCont
 const jokes=['نعم يا أختي؟! 😒','إنتي بتهزري صح؟ 😂','يا نهار أبيض! لا إيه بس','طب والنكد ده ليه طيب؟','الزرار ده بايظ، دوسي التاني 👀','هو دخول الحمام زي خروجه؟ 😏','مفيش لا، دي للزينة بس','طب هجيبلك شوكولاتة.. ها؟ 🍫','خلاص هقول لأمك 😤'];
 function run(e){e.preventDefault();if(Date.now()-last<400)return;last=Date.now();const n=$('no'),t=jokes[tries++%jokes.length];n.style.position='fixed';n.style.left=Math.random()*(innerWidth-n.offsetWidth-20)+10+'px';n.style.top=Math.random()*(innerHeight-n.offsetHeight-80)+40+'px';$('say').textContent=t;
 tries%2?tone([[300,0,.25,900],[900,.22,.2,200]],'square'):tone([[311,0,.3],[294,.32,.3],[277,.64,.3],[262,.96,.8,200]],'sawtooth');
-if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\u0600-\u06FF\s!؟،.]/g,''));u.lang='ar-EG';u.pitch=1.6;u.rate=1.1;u.volume=.6;speechSynthesis.speak(u)}}
+}
 ['pointerdown','pointerenter','click'].forEach(v=>$('no').addEventListener(v,run));
-$('yes').onclick=()=>{$('ask').classList.remove('on');const y=$('yay');y.classList.add('on');if(window.speechSynthesis)speechSynthesis.cancel();tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.7]],'triangle');
+$('yes').onclick=()=>{$('ask').classList.remove('on');const y=$('yay');y.classList.add('on');tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.7]],'triangle');
 if(!y.querySelector('i'))for(let i=0;i<36;i++){const e=document.createElement('i');e.textContent=['💖','🎉','💍','🌸','✨','😘'][i%6];e.style.cssText=`left:${Math.random()*92}%;animation-duration:${3+Math.random()*4}s;animation-delay:-${Math.random()*7}s`;y.appendChild(e)}};
 $('yay').onclick=()=>{$('yay').classList.remove('on');t0=performance.now();dust.length=0};
 for(let i=0;i<26;i++){const e=document.createElement('i');e.textContent=['🎈','💖','🌸','✨','🦋','🍭'][i%6];e.style.cssText=`left:${Math.random()*95}%;font-size:${18+Math.random()*26}px;animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*11}s`;hi.appendChild(e)}
